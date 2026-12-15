@@ -2,7 +2,7 @@
 // CONFIGURATION
 // ==========================================
 
-const API_URL = "https://coffre-fort-chloe.onrender.com/";
+const API_URL = "https://coffre-fort-chloe.onrender.com";
 
 let jeton = null;
 
