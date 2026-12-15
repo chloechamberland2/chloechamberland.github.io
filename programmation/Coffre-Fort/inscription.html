@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Créer un compte | Coffre-fort sécurisé</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top">
+        <a class="name" href="../../">
+            Chloe Chamberland
+        </a>
+    </header>
+
+    <main>
+
+        <a class="back" href="index.html">
+            ← Retour à la connexion
+        </a>
+
+        <h1>Créer un compte</h1>
+
+        <p class="subtitle">
+            Inscrivez-vous pour accéder au coffre-fort sécurisé.
+        </p>
+
+        <section class="coffre-section">
+
+            <h2>Informations du compte</h2>
+
+            <form id="formInscription">
+
+                <!-- NOM -->
+
+                <label for="nom">Nom</label>
+
+                <input
+                    type="text"
+                    id="nom"
+                    placeholder="Votre nom"
+                    autocomplete="name"
+                    required
+                >
+
+                <!-- MATRICULE -->
+
+                <label for="matricule">Matricule</label>
+
+                <input
+                    type="text"
+                    id="matricule"
+                    placeholder="7 chiffres"
+                    minlength="7"
+                    maxlength="7"
+                    pattern="[0-9]{7}"
+                    inputmode="numeric"
+                    autocomplete="username"
+                    required
+                >
+
+                <!-- RÔLE -->
+
+                <label for="role">Rôle</label>
+
+                <select id="role" required>
+
+                    <option value="consultant">
+                        Consultant
+                    </option>
+
+                    <option value="responsable">
+                        Responsable
+                    </option>
+
+                </select>
+
+                <small>
+                    Le rôle responsable permet d'accéder
+                    aux fonctionnalités d'administration.
+                    Cette option est réservée à la démonstration locale.
+                </small>
+
+                <!-- MOT DE PASSE -->
+
+                <label for="mdp">Mot de passe</label>
+
+                <input
+                    type="password"
+                    id="mdp"
+                    placeholder="Choisissez un mot de passe"
+                    minlength="12"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <div class="aide-motdepasse">
+
+                    <strong>Le mot de passe doit contenir :</strong>
+
+                    <ul>
+                        <li>Au moins 12 caractères</li>
+                        <li>Une majuscule</li>
+                        <li>Une minuscule</li>
+                        <li>Un chiffre</li>
+                        <li>Aucun espace</li>
+                    </ul>
+
+                </div>
+
+                <!-- CONFIRMATION -->
+
+                <label for="confirmation">
+                    Confirmer le mot de passe
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmation"
+                    placeholder="Confirmez votre mot de passe"
+                    minlength="12"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <!-- BOUTONS -->
+
+                <div class="actions-formulaire">
+
+                    <button type="submit" id="boutonCreerCompte">
+                        Créer mon compte
+                    </button>
+
+                    <a href="index.html" class="bouton-secondaire">
+                        Annuler
+                    </a>
+
+                </div>
+
+            </form>
+
+            <p id="messageInscription" role="status" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <script src="inscription.js"></script>
+
+</body>
+</html>

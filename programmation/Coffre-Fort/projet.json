@@ -1,0 +1,5 @@
+{
+    "titre": "Coffre-fort sécurisé",
+    "description": "Application Python et Flask permettant de gérer des secrets chiffrés, avec authentification JWT, journal d'audit et assistant IA.",
+    "ordre": 1
+}

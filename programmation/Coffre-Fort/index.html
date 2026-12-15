@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Coffre-fort sécurisé | Chloé Chamberland</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top">
+        <a class="name" href="../../">
+            Chloe Chamberland
+        </a>
+    </header>
+
+    <main>
+
+        <a class="back" href="../">
+            ← Retour à Programmation
+        </a>
+
+        <h1>🔐 Coffre-fort sécurisé</h1>
+
+        <p class="subtitle">
+            Application Python, Flask et SQLite
+            avec gestion de secrets et assistant IA.
+        </p>
+
+        <!-- CONNEXION -->
+
+        <section class="coffre-section" id="connexion">
+
+            <h2>Connexion</h2>
+
+            <form id="formConnexion">
+
+                <label for="matricule">Matricule</label>
+
+                <input
+                    type="text"
+                    id="matricule"
+                    minlength="7"
+                    maxlength="7"
+                    pattern="[0-9]{7}"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="motdepasse">Mot de passe</label>
+
+                <input
+                    type="password"
+                    id="motdepasse"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    Se connecter
+                </button>
+
+            </form>
+
+            <p id="messageConnexion" role="status"></p>
+
+            <hr>
+
+            <p>Vous n'avez pas encore de compte ?</p>
+
+            <a href="inscription.html" class="bouton-secondaire">
+                Créer un compte
+            </a>
+
+        </section>
+
+        <!-- APPLICATION -->
+
+        <section class="coffre-section" id="application" hidden>
+
+            <h2>Mon coffre-fort</h2>
+
+            <div class="coffre-actions">
+
+                <button type="button" id="boutonSecrets">
+                    🔐 Mes secrets
+                </button>
+
+                <button type="button" id="boutonAjouterSecret">
+                    ➕ Ajouter un secret
+                </button>
+
+                <button type="button" id="boutonAssistant">
+                    🤖 Assistant IA
+                </button>
+
+                <button type="button" id="boutonQuota">
+                    📊 Mon quota
+                </button>
+
+                <button type="button" id="boutonJournal">
+                    📋 Journal
+                </button>
+
+                <button type="button" id="boutonAbus">
+                    🛡️ Abus détectés
+                </button>
+
+                <button type="button" id="boutonDeconnexion">
+                    Déconnexion
+                </button>
+
+            </div>
+
+            <p id="messageApplication" role="status"></p>
+
+            <!-- LISTE DES SECRETS -->
+
+            <div id="sectionSecrets" hidden>
+
+                <h3>Mes secrets</h3>
+
+                <div id="listeSecrets"></div>
+
+            </div>
+
+            <!-- AJOUT D'UN SECRET -->
+
+            <div id="sectionAjout" hidden>
+
+                <h3>Ajouter un secret</h3>
+
+                <form id="formAjoutSecret">
+
+                    <label for="genreSecret">
+                        Type de secret
+                    </label>
+
+                    <select id="genreSecret" required>
+                        <option value="motdepasse">Mot de passe</option>
+                        <option value="cleapi">Clé API</option>
+                        <option value="note">Note sécurisée</option>
+                    </select>
+
+                    <label for="libelleSecret">
+                        Libellé
+                    </label>
+
+                    <input
+                        type="text"
+                        id="libelleSecret"
+                        maxlength="60"
+                        required
+                    >
+
+                    <label for="valeurSecret">
+                        Valeur
+                    </label>
+
+                    <textarea
+                        id="valeurSecret"
+                        rows="4"
+                        required
+                    ></textarea>
+
+                    <div id="champSite">
+
+                        <label for="siteSecret">
+                            Site web (facultatif)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="siteSecret"
+                        >
+
+                    </div>
+
+                    <div id="champService" hidden>
+
+                        <label for="serviceSecret">
+                            Service (facultatif)
+                        </label>
+
+                        <input
+                            type="text"
+                            id="serviceSecret"
+                        >
+
+                    </div>
+
+                    <div id="champExpiration" hidden>
+
+                        <label for="expirationSecret">
+                            Date d'expiration
+                        </label>
+
+                        <input
+                            type="date"
+                            id="expirationSecret"
+                        >
+
+                    </div>
+
+                    <button type="submit">
+                        Enregistrer le secret
+                    </button>
+
+                </form>
+
+                <p id="messageAjoutSecret" role="status"></p>
+
+            </div>
+
+            <!-- ASSISTANT IA -->
+
+            <div id="sectionAssistant" hidden>
+
+                <h3>Assistant IA</h3>
+
+                <p>
+                    Posez une question sur la sécurité
+                    de vos secrets.
+                </p>
+
+                <form id="formAssistant">
+
+                    <label for="questionAssistant">
+                        Votre question
+                    </label>
+
+                    <textarea
+                        id="questionAssistant"
+                        maxlength="500"
+                        rows="4"
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="envoyerQuestion">
+                        Envoyer
+                    </button>
+
+                </form>
+
+                <p id="messageAssistant" role="status"></p>
+
+                <div id="reponseAssistant" hidden>
+
+                    <h4>Réponse de l'assistant</h4>
+
+                    <p id="texteReponse"></p>
+
+                    <p id="jetonsReponse"></p>
+
+                </div>
+
+            </div>
+
+            <!-- QUOTA -->
+
+            <div id="sectionQuota" hidden>
+
+                <h3>Mon quota IA</h3>
+
+                <div id="contenuQuota"></div>
+
+            </div>
+
+            <!-- JOURNAL -->
+
+            <div id="sectionJournal" hidden>
+
+                <h3>Journal d'audit</h3>
+
+                <div id="contenuJournal"></div>
+
+            </div>
+
+            <!-- ABUS -->
+
+            <div id="sectionAbus" hidden>
+
+                <h3>Abus détectés</h3>
+
+                <label for="filtreAbus">Filtrer par type</label>
+
+                <select id="filtreAbus">
+                    <option value="">Tous</option>
+                    <option value="injection">Injection</option>
+                    <option value="rafale">Rafale</option>
+                    <option value="enumeration">Énumération</option>
+                    <option value="suspension">Suspension</option>
+                </select>
+
+                <button type="button" id="actualiserAbus">
+                    Actualiser
+                </button>
+
+                <div id="contenuAbus"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

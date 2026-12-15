@@ -1,0 +1,157 @@
+:root {
+    --rose: #ef476f;
+    --rose-fonce: #d93660;
+    --texte: #253047;
+    --bordure: #cbd5e1;
+}
+
+.coffre-section {
+    background: white;
+    color: var(--texte);
+    padding: 28px;
+    margin: 25px 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.coffre-section h2 {
+    color: var(--rose);
+}
+
+.coffre-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+
+.coffre-section input,
+.coffre-section select,
+.coffre-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.coffre-section button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--rose);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.coffre-section button:hover {
+    background: var(--rose-fonce);
+}
+
+.coffre-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.bouton-secondaire {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid var(--rose);
+    border-radius: 8px;
+    color: var(--rose);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.coffre-actions,
+.actions-secret {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.carte-secret {
+    background: #f8f9fc;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.carte-secret p {
+    overflow-wrap: anywhere;
+}
+
+.bouton-danger {
+    background: #b91c1c !important;
+}
+
+.bouton-danger:hover {
+    background: #991b1b !important;
+}
+
+.valeur-revelee {
+    background: #fff0f4;
+    padding: 12px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#texteReponse {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+#reponseAssistant {
+    background: #f8f9fc;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+#contenuQuota,
+#contenuJournal,
+#contenuAbus {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+#contenuJournal li,
+#contenuAbus li {
+    margin-bottom: 12px;
+}
+
+#messageApplication,
+#messageAjoutSecret,
+#messageAssistant,
+#messageConnexion {
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .coffre-section {
+        padding: 18px;
+    }
+
+    .coffre-actions {
+        flex-direction: column;
+    }
+
+    .coffre-actions button {
+        width: 100%;
+    }
+
+    .actions-secret {
+        flex-direction: column;
+    }
+}
