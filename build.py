@@ -95,13 +95,91 @@ def s_projets(n):
 
 # ---------------------------------------------------------------- pages
 def page_accueil(matieres):
+
     carres = "\n".join(
         f'<a class="square" style="--c:{m["couleur"]}" href="{quote(m["slug"])}/">'
         f'<span class="label">{e(m["nom"])}</span>'
         f'<span class="count">{s_projets(len(m["projets"]))}</span></a>'
         for m in matieres
     ) or '<p class="empty">Aucune matière pour le moment.</p>'
-    corps = f'<h1>Mes projets</h1>\n<p class="subtitle">Choisis une matière.</p>\n<div class="grid">\n{carres}\n</div>'
+
+    corps = f"""
+    <!-- ACCUEIL -->
+    <section class="hero-accueil" id="accueil">
+
+        <div class="hero-contenu">
+
+            <p class="hero-introduction">
+                Bienvenue sur mon portfolio
+            </p>
+
+            <h1>
+                Bonjour, moi c'est
+                <span>Chloé !</span>
+            </h1>
+
+            <p class="hero-description">
+                Étudiante en informatique au Collège André-Grasset,
+                je suis passionnée par la programmation,
+                la cybersécurité et l'administration de systèmes.
+            </p>
+
+            <div class="hero-boutons">
+
+                <a href="#projets" class="hero-bouton-principal">
+                    Découvrir mes projets ↓
+                </a>
+
+                <a href="#apropos" class="hero-bouton-secondaire">
+                    À propos de moi
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="section-apropos" id="apropos">
+
+        <h2>À propos de moi</h2>
+
+        <p>
+            Je m'appelle Chloé Chamberland et j'étudie
+            en informatique au Collège André-Grasset.
+        </p>
+
+        <p>
+            À travers mes travaux, je développe mes compétences
+            en programmation, en bases de données, en réseaux
+            et en sécurité informatique.
+        </p>
+
+        <p>
+            Ce portfolio rassemble les projets que j'ai réalisés
+            pendant mes études et me permet de présenter
+            concrètement mes apprentissages.
+        </p>
+
+    </section>
+
+    <!-- PROJETS -->
+    <section class="section-projets" id="projets">
+
+        <h2>Mes projets</h2>
+
+        <p class="subtitle">
+            Choisis une matière pour découvrir mes réalisations.
+        </p>
+
+        <div class="grid">
+            {carres}
+        </div>
+
+    </section>
+    """
+
     return page(NOM, corps, 0)
 
 
