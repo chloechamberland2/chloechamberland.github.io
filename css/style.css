@@ -75,3 +75,165 @@ h1.matiere { border-left: 8px solid var(--c); padding-left: 14px; }
 .file img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; }
 .file .ficon { font-size: 2.6rem; height: 110px; display: flex; align-items: center; }
 .file .fname { font-size: .85rem; word-break: break-all; color: var(--muted); }
+
+/* ==========================================
+   PAGE D'ACCUEIL
+========================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Section de bienvenue */
+
+.hero-accueil {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.hero-contenu {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-introduction {
+    color: #ef476f;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero-accueil h1 {
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero-accueil h1 span {
+    color: #ef476f;
+}
+
+.hero-description {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 35px;
+    opacity: 0.85;
+}
+
+/* Boutons de l'accueil */
+
+.hero-boutons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-bouton-principal,
+.hero-bouton-secondaire {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.hero-bouton-principal {
+    background: #ef476f;
+    color: white;
+}
+
+.hero-bouton-secondaire {
+    border: 2px solid #ef476f;
+    color: #ef476f;
+}
+
+.hero-bouton-principal:hover,
+.hero-bouton-secondaire:hover {
+    transform: translateY(-3px);
+}
+
+.hero-bouton-principal:focus-visible,
+.hero-bouton-secondaire:focus-visible {
+    outline: 3px solid #118ab2;
+    outline-offset: 4px;
+}
+
+/* À propos */
+
+.section-apropos {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 80px 20px;
+    scroll-margin-top: 70px;
+}
+
+.section-apropos h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #ef476f;
+}
+
+.section-apropos p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* Mes projets */
+
+.section-projets {
+    padding: 80px 0;
+    scroll-margin-top: 70px;
+}
+
+.section-projets h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 600px) {
+
+    .hero-accueil {
+        min-height: 65vh;
+        padding: 50px 10px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-boutons {
+        flex-direction: column;
+    }
+
+    .hero-bouton-principal,
+    .hero-bouton-secondaire {
+        text-align: center;
+    }
+
+    .section-apropos,
+    .section-projets {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-bouton-principal,
+    .hero-bouton-secondaire {
+        transition: none;
+    }
+}
